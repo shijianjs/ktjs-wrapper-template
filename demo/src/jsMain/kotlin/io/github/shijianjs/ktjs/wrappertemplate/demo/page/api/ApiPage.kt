@@ -6,7 +6,7 @@ import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.css.cssSheet
 import io.github.shijianjs.ktjs.dom.css.dsl.className
@@ -55,7 +55,7 @@ internal class ApiPage : DemoPage() {
         val section = SectionBlock.NAME { show() }
         binder.bind(section.heading) { it.heading }
         binder.bind(section.hint) { it.hint }
-        section.body.append(exampleBox(null, table))
+        section.body.append(ExampleBox.NAME { add(table) })
 
         addSheet(TABLE_SHEET)
         body.append(section.root)

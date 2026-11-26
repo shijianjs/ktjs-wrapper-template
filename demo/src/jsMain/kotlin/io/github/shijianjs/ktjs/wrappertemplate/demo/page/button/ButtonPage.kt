@@ -7,8 +7,8 @@ import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Blocks.exampleBox
-import io.github.shijianjs.ktjs.demo.page.Blocks.row
+import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.page.Readout
 import io.github.shijianjs.ktjs.wrappertemplate.core.ButtonElement
@@ -55,7 +55,7 @@ internal class ButtonPage : DemoPage() {
             writeLabels()
         })
 
-        section.body.append(exampleBox(null, row(counter, toggler), status.root))
+        section.body.append(ExampleBox.NAME { add(Row.NAME { add(counter, toggler) }, status.root) })
         body.append(section.root)
         writeLabels()
     }
