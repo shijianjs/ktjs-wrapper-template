@@ -1,9 +1,8 @@
 package io.github.shijianjs.ktjs.wrappertemplate.demo
 
-import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.SiteTexts
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 
 /**
  * The strings the frame shows — navbar buttons, menu entries and the names of groups and pages.
@@ -12,6 +11,7 @@ import io.github.shijianjs.ktjs.demo.i18n.texts
  * owns its own text class the same way, so a page can be edited without touching the frame.
  */
 private val englishSite: SiteTexts = SiteTexts(
+    i18nLang = Langs.EN,
     siteTitle = "ktjs-wrapper-template",
     langLabel = "English",
     languageLabel = "Language",
@@ -37,6 +37,7 @@ private val englishSite: SiteTexts = SiteTexts(
 )
 
 private val chineseSite: SiteTexts = SiteTexts(
+    i18nLang = Langs.ZH_HANS,
     siteTitle = "ktjs-wrapper-template",
     langLabel = "中文",
     languageLabel = "语言",
@@ -62,7 +63,4 @@ private val chineseSite: SiteTexts = SiteTexts(
 )
 
 /** The layout's strings, one entry per registered language. */
-internal val siteTexts: Translations<SiteTexts> = texts(
-    Langs.EN to englishSite,
-    Langs.ZH_HANS to chineseSite,
-)
+internal val siteTexts: Translations<SiteTexts> = Translations(englishSite, chineseSite)

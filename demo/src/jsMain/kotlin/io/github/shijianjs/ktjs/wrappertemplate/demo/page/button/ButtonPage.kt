@@ -1,16 +1,14 @@
 package io.github.shijianjs.ktjs.wrappertemplate.demo.page.button
 
 import io.github.shijianjs.ktjs.demo.page.DemoPage
-import io.github.shijianjs.ktjs.dom.element.invoke
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
+import io.github.shijianjs.ktjs.demo.page.Readout
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
-import io.github.shijianjs.ktjs.demo.page.Readout
+import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
+import io.github.shijianjs.ktjs.dom.i18n.invoke
 import io.github.shijianjs.ktjs.wrappertemplate.core.ButtonElement
 import io.github.shijianjs.ktjs.wrappertemplate.core.createButton
 import web.dom.clickEvent
@@ -29,8 +27,6 @@ import web.events.addHandler
  */
 internal class ButtonPage : DemoPage() {
 
-    private val binder = Binder(buttonTexts)
-
     private val counter: ButtonElement = createButton("")
 
     private val toggler: ButtonElement = createButton("")
@@ -39,12 +35,10 @@ internal class ButtonPage : DemoPage() {
 
     private var clicks = 0
 
-    private var current: ButtonTexts = english
-
     init {
         val section = SectionBlock.NAME { show() }
-        binder.bind(section.heading) { it.demoHeading }
-        binder.bind(section.hint) { it.demoHint }
+        buttonTexts.bind(section.heading) { it.demoHeading }
+        buttonTexts.bind(section.hint) { it.demoHint }
 
         counter.clickEvent.addHandler(EventHandler {
             clicks += 1
@@ -58,29 +52,28 @@ internal class ButtonPage : DemoPage() {
         section.body.append(ExampleBox.NAME { add(Row.NAME { add(counter, toggler) }, status.root) })
         body.append(section.root)
         writeLabels()
+        buttonTexts {
+            val copy = it
+            setTitle(copy.title)
+            setSummary(copy.summary)
+            writeLabels()
+        }
     }
 
     /** Labels follow the click count and the disabled flag, so they are derived, never accumulated. */
     private fun writeLabels() {
         counter.textContent = when (clicks) {
-            0 -> current.clickMe
-            1 -> current.clickedOnce
-            else -> current.clickedTimes(clicks)
+            0 -> buttonTexts.current.clickMe
+            1 -> buttonTexts.current.clickedOnce
+            else -> buttonTexts.current.clickedTimes(clicks)
         }
-        toggler.textContent = if (counter.disabled) current.enableOther else current.disableOther
-        status.set("${current.statusPrefix}: $clicks")
-    }
-
-    override fun applyTranslation(lang: Lang) {
-        current = buttonTexts[lang]
-        setTitle(current.title)
-        setSummary(current.summary)
-        binder.apply(lang)
-        writeLabels()
+        toggler.textContent = if (counter.disabled) buttonTexts.current.enableOther else buttonTexts.current.disableOther
+        status.set("${buttonTexts.current.statusPrefix}: $clicks")
     }
 
     companion object : ButtonPageDefaultReference() {
         private val english: ButtonTexts = ButtonTexts(
+            i18nLang = Langs.EN,
             title = "The wrapped element",
             summary = "Both buttons are <vaadin-button>, created by ktjs-wrapper-template-core.",
             demoHeading = "Created by Kotlin",
@@ -94,6 +87,7 @@ internal class ButtonPage : DemoPage() {
             statusPrefix = "Clicks",
         )
         private val chinese: ButtonTexts = ButtonTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "被封装出来的元素",
             summary = "两个按钮都是 ktjs-wrapper-template-core 创建的 <vaadin-button>。",
             demoHeading = "由 Kotlin 创建",
@@ -106,9 +100,6 @@ internal class ButtonPage : DemoPage() {
             enableOther = "启用另一个按钮",
             statusPrefix = "点击次数",
         )
-        private val buttonTexts: Translations<ButtonTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
-        )
+        private val buttonTexts: Translations<ButtonTexts> = Translations(english, chinese)
     }
 }

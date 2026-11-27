@@ -1,17 +1,15 @@
 package io.github.shijianjs.ktjs.wrappertemplate.demo.page.api
 
 import io.github.shijianjs.ktjs.demo.page.DemoPage
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.ExampleBox
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.css.cssSheet
 import io.github.shijianjs.ktjs.dom.css.dsl.className
 import io.github.shijianjs.ktjs.dom.css.dsl.invoke
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
+import io.github.shijianjs.ktjs.dom.i18n.invoke
 import web.cssom.BorderCollapse
 import web.cssom.CSSStyleSheet
 import web.cssom.ClassName
@@ -20,8 +18,8 @@ import web.cssom.TextAlign
 import web.cssom.integer
 import web.cssom.pct
 import web.cssom.px
-import web.html.HTMLTableRowElement
 import web.html.HTMLElement
+import web.html.HTMLTableRowElement
 import web.html.HtmlTagName
 
 /**
@@ -30,8 +28,6 @@ import web.html.HtmlTagName
  * The right column is code, identical in both languages, so a switch only rewrites the left column.
  */
 internal class ApiPage : DemoPage() {
-
-    private val binder = Binder(apiTexts)
 
     private val headRow: HTMLTableRowElement = HtmlTagName.tr()
 
@@ -53,40 +49,38 @@ internal class ApiPage : DemoPage() {
         }
 
         val section = SectionBlock.NAME { show() }
-        binder.bind(section.heading) { it.heading }
-        binder.bind(section.hint) { it.hint }
+        apiTexts.bind(section.heading) { it.heading }
+        apiTexts.bind(section.hint) { it.hint }
         section.body.append(ExampleBox.NAME { add(table) })
 
         addSheet(TABLE_SHEET)
         body.append(section.root)
-    }
-
-    override fun applyTranslation(lang: Lang) {
-        val current = apiTexts[lang]
-        setTitle(current.title)
-        setSummary(current.summary)
-        binder.apply(lang)
-
-        headRow.replaceChildren(
-            HtmlTagName.th {
-                classList.add(API_CELL)
-                classList.add(API_HEAD_CELL)
-                textContent = current.upstreamHeading
-            },
-            HtmlTagName.th {
-                classList.add(API_CELL)
-                classList.add(API_HEAD_CELL)
-                textContent = current.kotlinHeading
-            },
-        )
-        current.rows.zip(rows).forEach { (row, cells) ->
-            cells.labelCell.textContent = row.first
-            cells.valueCell.textContent = row.second
+        apiTexts {
+            val copy = it
+            setTitle(copy.title)
+            setSummary(copy.summary)
+            headRow.replaceChildren(
+                HtmlTagName.th {
+                    classList.add(API_CELL)
+                    classList.add(API_HEAD_CELL)
+                    textContent = copy.upstreamHeading
+                },
+                HtmlTagName.th {
+                    classList.add(API_CELL)
+                    classList.add(API_HEAD_CELL)
+                    textContent = copy.kotlinHeading
+                },
+            )
+            copy.rows.zip(rows).forEach { (row, cells) ->
+                cells.labelCell.textContent = row.first
+                cells.valueCell.textContent = row.second
+            }
         }
     }
 
     companion object : ApiPageDefaultReference() {
         private val english: ApiTexts = ApiTexts(
+            i18nLang = Langs.EN,
             title = "What the wrapper maps",
             summary = "Only what upstream declares as an API is mapped; the label stays light-DOM text.",
             heading = "Property by property",
@@ -103,6 +97,7 @@ internal class ApiPage : DemoPage() {
             ),
         )
         private val chinese: ApiTexts = ApiTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "封装层映射了什么",
             summary = "只映射上游声明为 API 的东西；标签文本仍是 light DOM 文本。",
             heading = "逐条对照",
@@ -118,10 +113,7 @@ internal class ApiPage : DemoPage() {
                 "样式入口" to "parts label / prefix / suffix、--vaadin-button-*",
             ),
         )
-        private val apiTexts: Translations<ApiTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
-        )
+        private val apiTexts: Translations<ApiTexts> = Translations(english, chinese)
         /** The table's own class names: only this page selects and carries them. */
         private val API_TABLE: ClassName = ClassName("api-table")
         private val API_CELL: ClassName = ClassName("api-cell")

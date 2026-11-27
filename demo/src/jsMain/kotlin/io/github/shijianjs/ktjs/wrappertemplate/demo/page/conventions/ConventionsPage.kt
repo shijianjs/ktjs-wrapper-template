@@ -1,15 +1,13 @@
 package io.github.shijianjs.ktjs.wrappertemplate.demo.page.conventions
 
 import io.github.shijianjs.ktjs.demo.page.DemoPage
-import web.dom.TagName
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Blocks.bulletList
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.page.bullets
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
+import io.github.shijianjs.ktjs.dom.i18n.invoke
+import web.dom.TagName
 import web.html.HTMLElement
 import web.html.HtmlTagName
 
@@ -21,30 +19,26 @@ import web.html.HtmlTagName
  */
 internal class ConventionsPage : DemoPage() {
 
-    private val binder = Binder(conventionsTexts)
-
-    private val list: HTMLElement = bulletList(emptyList())
+    private val list: HTMLElement = HtmlTagName.ul { bullets(emptyList()) }
 
     init {
         val section = SectionBlock.NAME { show() }
-        binder.bind(section.heading) { it.heading }
-        binder.bind(section.hint) { it.hint }
+        conventionsTexts.bind(section.heading) { it.heading }
+        conventionsTexts.bind(section.hint) { it.hint }
         section.body.append(list)
 
         body.append(section.root)
-    }
-
-    override fun applyTranslation(lang: Lang) {
-        val current = conventionsTexts[lang]
-        setTitle(current.title)
-        setSummary(current.summary)
-        binder.apply(lang)
-
-        list.replaceChildren(*current.lines.map { HtmlTagName.li { textContent = it } }.toTypedArray())
+        conventionsTexts {
+            val copy = it
+            setTitle(copy.title)
+            setSummary(copy.summary)
+            list.replaceChildren(*copy.lines.map { HtmlTagName.li { textContent = it } }.toTypedArray())
+        }
     }
 
     companion object : ConventionsPageDefaultReference() {
         private val english: ConventionsTexts = ConventionsTexts(
+            i18nLang = Langs.EN,
             title = "Conventions",
             summary = "The same rules as the library: every component is a custom element with its own shadow " +
                 "root, and no stylesheet is global.",
@@ -59,6 +53,7 @@ internal class ConventionsPage : DemoPage() {
             ),
         )
         private val chinese: ConventionsTexts = ConventionsTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "约定",
             summary = "和库本身同一套规矩：每个组件都是自带 shadow root 的自定义元素，没有全局样式表。",
             heading = "这个模板遵守的规矩",
@@ -71,9 +66,6 @@ internal class ConventionsPage : DemoPage() {
                 "demo 直接复用 ktjs-demo-kit 的外壳，不再自己搓导航与多语言。",
             ),
         )
-        private val conventionsTexts: Translations<ConventionsTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
-        )
+        private val conventionsTexts: Translations<ConventionsTexts> = Translations(english, chinese)
     }
 }

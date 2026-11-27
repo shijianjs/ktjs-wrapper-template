@@ -1,9 +1,12 @@
 package io.github.shijianjs.ktjs.wrappertemplate.demo.page.button
 
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Lang
+import io.github.shijianjs.ktjs.dom.i18n.Localized
 
 /** Every string this page shows, in one language. */
 internal class ButtonTexts(
+    override val i18nLang: Lang,
     val title: String,
     val summary: String,
     val demoHeading: String,
@@ -15,4 +18,4 @@ internal class ButtonTexts(
     val disableOther: String,
     val enableOther: String,
     val statusPrefix: String,
-)
+) : Localized
