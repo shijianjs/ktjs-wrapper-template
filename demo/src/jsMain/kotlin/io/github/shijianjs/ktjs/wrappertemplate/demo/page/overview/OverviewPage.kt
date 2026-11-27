@@ -15,7 +15,6 @@ import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.dom.i18n.invoke
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.card.CardVariants
-import io.github.shijianjs.ktjs.vaadin.card.createCard
 import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import io.github.shijianjs.ktjs.wrappertemplate.demo.siteTexts
 import web.cssom.CSSStyleSheet
@@ -65,7 +64,7 @@ internal class OverviewPage : DemoPage() {
         val summary = HtmlTagName.div()
         // The title comes from the frame's table after the first language is applied: one place names
         // a page, and the card is another view of that name.
-        val card = createCard {
+        val card = VaadinTagName.card {
             addTheme(CardVariants.elevated)
             titleHeadingLevel = 4.0
             append(summary)
