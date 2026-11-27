@@ -39,12 +39,12 @@ internal class OverviewPage : DemoPage() {
 
     init {
         val what = SectionBlock.NAME { show() }
-        overviewTexts.bind(what.heading) { it.whatHeading }
-        what.body.append(overviewTexts.bind(HtmlTagName.p()) { it.whatBody })
+        overviewTexts.bind(what.heading) { textContent = it.whatHeading }
+        what.body.append(overviewTexts.bind(HtmlTagName.p()) { textContent = it.whatBody })
 
         val start = SectionBlock.NAME { show() }
-        overviewTexts.bind(start.heading) { it.startHeading }
-        overviewTexts.bind(start.hint) { it.startHint }
+        overviewTexts.bind(start.heading) { textContent = it.startHeading }
+        overviewTexts.bind(start.hint) { textContent = it.startHint }
         start.body.append(Grid.NAME { show(240); add(*buildCards().toTypedArray()) })
 
         addSheet(CARD_SHEET)

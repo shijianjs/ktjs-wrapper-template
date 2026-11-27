@@ -23,8 +23,8 @@ internal class ConventionsPage : DemoPage() {
 
     init {
         val section = SectionBlock.NAME { show() }
-        conventionsTexts.bind(section.heading) { it.heading }
-        conventionsTexts.bind(section.hint) { it.hint }
+        conventionsTexts.bind(section.heading) { textContent = it.heading }
+        conventionsTexts.bind(section.hint) { textContent = it.hint }
         section.body.append(list)
 
         body.append(section.root)

@@ -49,8 +49,8 @@ internal class ApiPage : DemoPage() {
         }
 
         val section = SectionBlock.NAME { show() }
-        apiTexts.bind(section.heading) { it.heading }
-        apiTexts.bind(section.hint) { it.hint }
+        apiTexts.bind(section.heading) { textContent = it.heading }
+        apiTexts.bind(section.hint) { textContent = it.hint }
         section.body.append(ExampleBox.NAME { add(table) })
 
         addSheet(TABLE_SHEET)

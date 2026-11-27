@@ -37,8 +37,8 @@ internal class ButtonPage : DemoPage() {
 
     init {
         val section = SectionBlock.NAME { show() }
-        buttonTexts.bind(section.heading) { it.demoHeading }
-        buttonTexts.bind(section.hint) { it.demoHint }
+        buttonTexts.bind(section.heading) { textContent = it.demoHeading }
+        buttonTexts.bind(section.hint) { textContent = it.demoHint }
 
         counter.clickEvent.addHandler(EventHandler {
             clicks += 1
