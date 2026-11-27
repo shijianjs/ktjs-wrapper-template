@@ -4,6 +4,7 @@ import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.Grid
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.page.ink
+import io.github.shijianjs.ktjs.demo.marker.dataRouteAttr
 import io.github.shijianjs.ktjs.dom.css.cssSheet
 import io.github.shijianjs.ktjs.dom.css.dsl.child
 import io.github.shijianjs.ktjs.dom.css.dsl.className
@@ -72,7 +73,7 @@ internal class OverviewPage : DemoPage() {
         val link = HtmlTagName.a {
             href = "#/$id"
             classList.add(CARD_LINK)
-            dataset["route"] = id
+            dataRouteAttr.value = id
             append(card)
         }
         cards += CardLink(id, link, card, summary)
