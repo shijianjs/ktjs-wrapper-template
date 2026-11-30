@@ -31,22 +31,22 @@ hutool = "5.8.48"
 # revision, so the plugin, the wrapper klib and the kit are three independent versions. A
 # `-SNAPSHOT` resolves from `mavenLocal` (see `settings.gradle.kts`); released versions come from
 # Maven Central.
-ktjs-docusaurus = "3.10.2-kt.3-SNAPSHOT"
-ktjs-docusaurus-gradle-plugin = "3.10.2-kt.1-SNAPSHOT"
-ktjs-docusaurus-kit = "0.1.0-SNAPSHOT"
+ktjs-docusaurus = "3.10.2-kt.3"
+ktjs-docusaurus-gradle-plugin = "3.10.2-kt.1"
+ktjs-docusaurus-kit = "0.1.1"
 
 # Siblings from this account, consumed as SNAPSHOTs from `mavenLocal` while the kit and its
 # consumers are changed together: the element kit the demo pages build on (`ktjs-dom-kit`, plus the
 # `ktjs-dom-kit-ksp` processor that writes the tag references), the demo shell
 # (`ktjs-demo-kit-js`), the components the pages compose with
 # (`ktjs-vaadin-web-components-js`) and the icon set of the drawer marks (`ktjs-iconify-icon-js`).
-ktjs-dom-kit = "0.2.0-SNAPSHOT"
+ktjs-dom-kit = "0.2.0"
 # The kit's KSP processor carries its own version in that build (0.1.0 while the klib is 0.2.0),
 # so it needs a ref of its own; one shared ref would pin the klib back to the older build.
-ktjs-dom-kit-ksp = "0.1.0-SNAPSHOT"
-ktjs-demo-kit = "0.1.0-SNAPSHOT"
-ktjs-vaadin-web-components = "25.3.6-kt.8-SNAPSHOT"
-ktjs-iconify-icon = "3.0.5-kt.6-SNAPSHOT"
+ktjs-dom-kit-ksp = "0.1.0"
+ktjs-demo-kit = "0.1.0"
+ktjs-vaadin-web-components = "25.3.6-kt.8"
+ktjs-iconify-icon = "3.0.5-kt.6"
 
 # npm versions Gradle has to know about (the npm dependency list itself is `package.json`):
 # `@docusaurus/theme-mermaid` has to stay on the wrapper's `@docusaurus/*` line, and the npm
