@@ -435,7 +435,7 @@ part 加进同一个 compound（`compound(tag(x), className(y), pseudo(pseudoEle
 - 只有继承属性穿得过边界：`box-sizing` 不是继承属性，shadow 内必须自己重新声明 reset。
 - 万不得已才退回 light DOM（仅当必须直接复用宿主的 CSS 规则时），类名加项目前缀，新增例外要在评审里说明
   依赖了宿主的哪条规则；混合形态（部分 shadow、部分 light）要划清边界并记录原因。
-- **自己写自定义元素时必须设 `js target = "es2015"`**（`js { useEsModules(); compilerOptions { target =
+- **自己写自定义元素时必须设 `js target = "es2020"`**（`js { useEsModules(); compilerOptions { target =
   "es2015" } }`）：默认 ES5 发射把类写成 `function X() { HTMLElement.call(this) }`，DOM 构造函数只接受
   `new`，浏览器抛 `Please use the 'new' operator`，元素能 define 但永不升级。产物自查
   `grep 'HTMLElement.call'` 应为 0。模板的 demo 就是这么写的（见下面「demo / docs 的对齐清单」），这一项
@@ -695,7 +695,7 @@ klibs.io 从 Maven Central 与 GitHub 自动抓取，无需提交元数据文件
 - 组合走列表 + 契约：`blocks: List<PageBlock>` + `forEach`，不逐个 append、不逐个调用。
 - 中英切换由组件自己声明：`PageBlock.applyTranslation(translation)` 是接口方法，文案集中在
   `lang/Translation.kt`（每个语言一个实例，含数字的用 `(Int) -> String`），页面只负责「什么时候切」。
-- 自己定义元素就必须 `js compilerOptions { target = "es2015" }`，产物 `grep 'HTMLElement.call'` 为 0。
+- 自己定义元素就必须 `js compilerOptions { target = "es2020" }`，产物 `grep 'HTMLElement.call'` 为 0。
 - **示意板这类「要在固定范围里动」的盒子给显式宽度**：`vaadin-vertical-layout` 是内容尺寸
   （子项 `align-items: flex-start`），`align-self: stretch` 撑不开，舞台按内容宽度算只有几十像素，
   动画立刻跑出 `overflow: hidden` 的裁剪区。尺寸不确定时用固定宽（如 `640.px`），别指望父布局。

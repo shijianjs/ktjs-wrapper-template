@@ -12,7 +12,7 @@ import io.github.shijianjs.ktjs.dom.element.invoke
 object SiteMenu {
 
     /** The Kotlin version this template ships with; the navbar shows it next to the title. */
-    const val VERSION: String = "Kotlin/JS 2.4.21"
+    const val VERSION: String = "Kotlin/JS 2.5.0"
 
     /** The documentation site of this template. */
     const val DOCS_URL: String = "https://shijianjs.github.io/ktjs-wrapper-template/"
