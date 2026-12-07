@@ -44,7 +44,7 @@ ktjs-dom-kit = "0.2.0-SNAPSHOT"
 # The kit's KSP processor carries its own version in that build (0.1.0 while the klib is 0.2.0),
 # so it needs a ref of its own; one shared ref would pin the klib back to the older build.
 ktjs-dom-kit-ksp = "0.1.0"
-ktjs-demo-kit = "0.1.0-SNAPSHOT"
+ktjs-demo-kit = "0.1.0"
 ktjs-vaadin-web-components = "25.3.8-kt.8-SNAPSHOT"
 ktjs-iconify-icon = "3.0.5-kt.6"
 
