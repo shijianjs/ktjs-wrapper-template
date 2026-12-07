@@ -33,19 +33,19 @@ hutool = "5.8.48"
 # Maven Central.
 ktjs-docusaurus = "3.10.2-kt.3"
 ktjs-docusaurus-gradle-plugin = "3.10.2-kt.1"
-ktjs-docusaurus-kit = "0.1.1-SNAPSHOT"
+ktjs-docusaurus-kit = "0.1.2"
 
 # Siblings from this account, consumed as SNAPSHOTs from `mavenLocal` while the kit and its
 # consumers are changed together: the element kit the demo pages build on (`ktjs-dom-kit`, plus the
 # `ktjs-dom-kit-ksp` processor that writes the tag references), the demo shell
 # (`ktjs-demo-kit-js`), the components the pages compose with
 # (`ktjs-vaadin-web-components-js`) and the icon set of the drawer marks (`ktjs-iconify-icon-js`).
-ktjs-dom-kit = "0.2.0-SNAPSHOT"
+ktjs-dom-kit = "0.3.0"
 # The kit's KSP processor carries its own version in that build (0.1.0 while the klib is 0.2.0),
 # so it needs a ref of its own; one shared ref would pin the klib back to the older build.
 ktjs-dom-kit-ksp = "0.1.0"
-ktjs-demo-kit = "0.1.0-SNAPSHOT"
-ktjs-vaadin-web-components = "25.3.8-kt.8-SNAPSHOT"
+ktjs-demo-kit = "0.2.0"
+ktjs-vaadin-web-components = "25.3.8-kt.9"
 ktjs-iconify-icon = "3.0.5-kt.6"
 
 # npm versions Gradle has to know about (the npm dependency list itself is `package.json`):
@@ -69,7 +69,7 @@ ktjs-dom-kit-ksp = { module = "io.github.shijianjs:ktjs-dom-kit-ksp", version.re
 # them directly.
 ktjs-demo-kit-js = { module = "io.github.shijianjs:ktjs-demo-kit", version.ref = "ktjs-demo-kit" }
 ktjs-vaadin-web-components-js = { module = "io.github.shijianjs:ktjs-vaadin-web-components", version.ref = "ktjs-vaadin-web-components" }
-ktjs-iconify-icon-js = { module = "io.github.shijianjs:ktjs-iconify-icon-js", version.ref = "ktjs-iconify-icon" }
+ktjs-iconify-icon-js = { module = "io.github.shijianjs:ktjs-iconify-icon", version.ref = "ktjs-iconify-icon" }
 
 ktjs-docusaurus = { module = "io.github.shijianjs:ktjs-docusaurus", version.ref = "ktjs-docusaurus" }
 ktjs-docusaurus-kit = { module = "io.github.shijianjs:ktjs-docusaurus-kit", version.ref = "ktjs-docusaurus-kit" }
