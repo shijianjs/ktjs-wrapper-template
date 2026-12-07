@@ -40,7 +40,7 @@ ktjs-docusaurus-kit = "0.1.1-SNAPSHOT"
 # `ktjs-dom-kit-ksp` processor that writes the tag references), the demo shell
 # (`ktjs-demo-kit-js`), the components the pages compose with
 # (`ktjs-vaadin-web-components-js`) and the icon set of the drawer marks (`ktjs-iconify-icon-js`).
-ktjs-dom-kit = "0.2.0-SNAPSHOT"
+ktjs-dom-kit = "0.2.0"
 # The kit's KSP processor carries its own version in that build (0.1.0 while the klib is 0.2.0),
 # so it needs a ref of its own; one shared ref would pin the klib back to the older build.
 ktjs-dom-kit-ksp = "0.1.0"
