@@ -1,6 +1,6 @@
 # ktjs-wrapper-template
 
-<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-wrapper-template-logo.png" width="120" alt="ktjs-wrapper-template"></p>
+<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-wrapper-template-logo.svg" width="120" alt="ktjs-wrapper-template"></p>
 
 一个立刻能跑的 Kotlin/JS wrapper 项目：一个 Gradle 模块包装
 [`@vaadin/button`](https://www.npmjs.com/package/@vaadin/button)，加上 demo 页面、用

@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 1024 1024" role="img" aria-label="ktjs-wrapper-template logo">
+  <title>ktjs-wrapper-template logo</title>
+  <defs>
+    <linearGradient id="device-gradient" x1="352" y1="512" x2="922" y2="512" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2925c8"/>
+      <stop offset="1" stop-color="#6862f5"/>
+    </linearGradient>
+    <linearGradient id="screen-gradient" x1="490" y1="527" x2="870" y2="324" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b4b0f8"/>
+      <stop offset="0.5" stop-color="#e6e5fb"/>
+      <stop offset="1" stop-color="#faf9ff"/>
+    </linearGradient>
+    <linearGradient id="frame-gradient" x1="512" y1="512" x2="870" y2="171" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4b3ce5"/>
+      <stop offset="0.5" stop-color="#3035f0"/>
+      <stop offset="1" stop-color="#4b66ff"/>
+    </linearGradient>
+    <linearGradient id="upper-wing-gradient" x1="224" y1="201" x2="224" y2="621" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5dcafb"/>
+      <stop offset="0.5" stop-color="#3c5ef7"/>
+      <stop offset="1" stop-color="#3023e4"/>
+    </linearGradient>
+    <linearGradient id="lower-wing-gradient" x1="393" y1="725" x2="670" y2="625" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3020e4"/>
+      <stop offset="0.3" stop-color="#263ffc"/>
+      <stop offset="1" stop-color="#7bcbfb"/>
+    </linearGradient>
+    <linearGradient id="foreground-gradient" x1="230" y1="800" x2="591" y2="213" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7c3fff"/>
+      <stop offset="0.3" stop-color="#a34df2"/>
+      <stop offset="0.6" stop-color="#e65dcc"/>
+      <stop offset="0.8" stop-color="#fa7b70"/>
+      <stop offset="1" stop-color="#ffc52d"/>
+    </linearGradient>
+    <linearGradient id="edge-light" x1="0" y1="201" x2="0" y2="794" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b4e9ff" stop-opacity="0.7"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="code-gradient" x1="625" y1="461" x2="870" y2="461" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a7a7f7"/>
+      <stop offset="1" stop-color="#9997fa"/>
+    </linearGradient>
+    <linearGradient id="small-tile-gradient" x1="765" y1="614" x2="765" y2="756" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1bbdfb"/>
+      <stop offset="0.5" stop-color="#087cff"/>
+      <stop offset="1" stop-color="#1c4bfa"/>
+    </linearGradient>
+    <linearGradient id="large-tile-gradient" x1="905" y1="539" x2="905" y2="683" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffca0b"/>
+      <stop offset="0.5" stop-color="#ff9b0b"/>
+      <stop offset="1" stop-color="#ff4b0b"/>
+    </linearGradient>
+    <linearGradient id="tiny-tile-gradient" x1="879" y1="693" x2="879" y2="788" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b37bff"/>
+      <stop offset="1" stop-color="#5c35df"/>
+    </linearGradient>
+    <linearGradient id="button-shadow-gradient" x1="881" y1="524" x2="881" y2="579" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8c8c92" stop-opacity="0"/>
+      <stop offset="1" stop-color="#77777e" stop-opacity="0.3"/>
+    </linearGradient>
+  </defs>
+
+
+
+  <g id="browser-frame">
+    <path fill="url(#device-gradient)" d="M356 325 433 233C447 215 465 204 488 200L799 143C835 135 869 156 877 192L933 471C941 507 922 538 890 546L550 631 356 325Z"/>
+    <path fill="url(#frame-gradient)" d="M488 200 799 143C835 135 869 156 877 192L933 471C941 507 922 538 890 546L550 631 544 611 887 532C911 526 927 502 920 472L870 224 488 200Z"/>
+  </g>
+
+  <g id="browser-controls" fill="#e9eaff">
+    <path d="M766 198C766 207 759 213 751 213 743 213 736 207 736 198 736 189 743 183 751 183 759 183 766 189 766 198Z"/>
+    <path d="M812 189C812 198 806 204 798 204 790 204 783 198 783 189 783 181 790 174 798 174 806 174 812 181 812 189Z"/>
+  </g>
+
+  <g id="browser-screen">
+    <path fill="url(#screen-gradient)" d="M444 524 870 224 920 472C926 497 912 521 887 527L532 611 444 524Z"/>
+  </g>
+
+  <g id="browser-code-lines" fill="#b0b7fc">
+    <path d="M649 329 835 290C842 288 848 293 850 300 852 307 847 314 840 316L655 352C648 354 641 350 638 343 636 336 642 329 649 329Z"/>
+    <path d="M608 390 786 354C793 352 800 357 802 364 803 371 799 378 792 380L614 415C607 416 600 412 598 405 596 398 601 392 608 390Z"/>
+    <path d="M558 458 699 428C706 427 713 431 714 438 716 445 712 452 705 454L564 484C557 486 550 481 548 474 546 467 551 460 558 458Z"/>
+    <path d="M567 516 658 497C665 495 672 500 673 507 675 514 671 521 664 522L573 542C566 544 559 539 557 532 556 525 560 518 567 516Z"/>
+  </g>
+
+  <g id="browser-chat-symbol" fill="url(#code-gradient)">
+    <path d="M752 433C755 428 761 428 765 431 769 433 769 439 766 444L742 477 777 499C782 502 783 508 780 512 777 517 771 517 767 515L727 490C721 486 721 480 724 474L752 433Z"/>
+    <path d="M812 419C813 414 817 411 823 413 828 414 830 418 829 424L808 506C807 512 803 515 797 514 792 513 789 509 790 503L812 419Z"/>
+    <path d="M838 418C841 413 847 412 852 415L887 438C892 441 893 447 890 452L862 494C859 499 853 500 849 497 845 494 844 488 847 484L870 449 841 430C835 427 835 422 838 418Z"/>
+  </g>
+
+  <g id="floating-square-shadow">
+    <path fill="url(#button-shadow)" d="M817 538 887 524 905 550 887 576 806 585 807 561Z"/>
+  </g>
+
+  <g id="floating-square-tiles">
+    <path fill="url(#large-tile-gradient)" d="M846 563C849 546 861 537 877 541L951 559C966 562 973 575 968 591L947 664C943 679 931 686 916 682L841 662C827 659 820 647 824 632L846 563Z"/>
+    <path fill="url(#small-tile-gradient)" d="M712 635C716 620 727 611 742 616L815 635C829 638 836 649 832 664L813 736C810 752 798 759 783 755L709 736C695 732 687 721 691 706L712 635Z"/>
+    <path fill="url(#tiny-tile-gradient)" d="M841 709C844 696 853 690 867 694L905 704C918 707 924 716 920 730L909 772C906 785 897 791 884 788L844 777C831 774 824 765 828 752L841 709Z"/>
+  </g>
+
+  <g id="upper-left-wing">
+    <path fill="url(#upper-wing-gradient)" d="M140 621V265C140 230 169 202 203 202H290C326 202 357 230 357 266V383L140 621Z"/>
+    <path fill="url(#edge-light)" d="M140 621V265C140 230 169 202 203 202H290C314 202 335 215 347 234 333 217 313 207 290 207H203C172 207 144 233 144 265V614L140 621Z"/>
+  </g>
+
+  <g id="lower-right-wing">
+    <path fill="url(#lower-wing-gradient)" d="M291 669 444 522 687 771C701 786 696 806 682 815 676 819 668 820 660 820H480C455 820 433 811 415 793L291 669Z"/>
+    <path fill="#a4c9ff" opacity="0.2" d="M444 522 687 771C695 779 697 789 695 797 695 788 691 780 684 774L441 525 291 669 291 669Z"/>
+  </g>
+
+  <g id="foreground-diagonal-wing">
+    <path fill="url(#foreground-gradient)" d="M140 621C140 596 152 573 171 555L513 235C532 218 553 207 579 207H676C693 207 707 215 714 228 722 241 719 256 707 268L177 783C172 788 166 791 160 790 148 790 140 780 140 767V621Z"/>
+    <path fill="url(#edge-light)" d="M571 208C552 210 532 219 515 236L172 557C153 575 141 597 141 622V767C141 779 148 788 160 788 166 789 172 786 177 782L705 266C717 254 720 241 712 228 719 241 715 254 703 265L174 780C169 784 165 787 160 787 149 787 143 778 143 767V622C143 598 154 576 173 558L516 238C533 221 552 211 571 208Z"/>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
 # ktjs-wrapper-template
 
-<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-wrapper-template-logo.png" width="120" alt="ktjs-wrapper-template"></p>
+<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-wrapper-template-logo.svg" width="120" alt="ktjs-wrapper-template"></p>
 
 A Kotlin/JS wrapper project that already runs: one Gradle module wrapping
 [`@vaadin/button`](https://www.npmjs.com/package/@vaadin/button), a demo page, a documentation site
