@@ -1,5 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 1024 1024" version="1.1" id="svg41" xmlns:svg="http://www.w3.org/2000/svg" role="img" aria-label="ktjs-wrapper-template logo">
-  <title>ktjs-wrapper-template logo</title>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="1024"
+   height="1024"
+   viewBox="0 0 1024 1024"
+   version="1.1"
+   id="svg41"
+   sodipodi:docname="ktjs-wrapper-template-logo.png_00001_-20261209-150011.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview41"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="0.7890625"
+     inkscape:cx="512"
+     inkscape:cy="512"
+     inkscape:window-width="1920"
+     inkscape:window-height="1010"
+     inkscape:window-x="1913"
+     inkscape:window-y="-6"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg41" />
   <defs
      id="defs24">
     <linearGradient
@@ -226,7 +256,8 @@
     <path
        fill="url(#tail-shading)"
        d="M 140,642 V 270 c 0,-37 29,-65 65,-65 h 87 c 37,0 63,27 63,65 L 357.26733,393.94059 174,556 c -23,22 -34,49 -34,86 z"
-       id="path35" />
+       id="path35"
+       sodipodi:nodetypes="cssscccc" />
   </g>
   <g
      id="lower-descending-ribbon">
@@ -265,6 +296,7 @@
     <path
        fill="url(#large-ink-shading)"
        d="m 839,566 c 4,-19 15,-29 34,-23 l 67,16 c 19,5 28,17 23,35 l -18,64 c -5,20 -17,29 -37,24 l -75,-22 c -18,-5 -17.12871,-14.46535 -12.12871,-32.46535 z"
-       id="path41" />
+       id="path41"
+       sodipodi:nodetypes="ccccccccc" />
   </g>
 </svg>
