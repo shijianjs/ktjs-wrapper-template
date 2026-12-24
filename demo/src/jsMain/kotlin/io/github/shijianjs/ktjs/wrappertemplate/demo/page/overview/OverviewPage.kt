@@ -21,7 +21,8 @@ import web.cssom.CSSStyleSheet
 import web.cssom.ClassName
 import web.cssom.Color
 import web.cssom.Display
-import web.cssom.None
+import web.cssom.constants.none
+import web.cssom.flex
 import web.cssom.number
 import web.html.HTMLElement
 import web.html.HtmlTagName
@@ -129,7 +130,7 @@ internal class OverviewPage : DemoPage() {
             className(CARD_LINK).invoke {
                 display = Display.flex
                 color = Color("inherit")
-                textDecorationLine = None.none
+                textDecorationLine = none
             }
 
             // The grid stretches the anchor to the tallest card of its row; inside a flex anchor the card grows
