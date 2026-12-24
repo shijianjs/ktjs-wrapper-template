@@ -16,6 +16,6 @@
   },
   "dependencies": {
     "@docusaurus/theme-mermaid": "3.10.2",
-    "@vaadin/button": "25.3.9"
+    "@vaadin/button": "25.4.0"
   }
 }
