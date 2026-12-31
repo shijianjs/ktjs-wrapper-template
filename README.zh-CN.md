@@ -15,13 +15,13 @@
 
 复制仓库、改名即可——这就是全部「初始化」。这里没有等着脚本替换的占位符，所以复制出来的副本直接
 `./gradlew build` 就能过。改名清单在文档里：
-[派生新项目](https://shijianjs.github.io/ktjs-wrapper-template/zh-Hans/guide/deriving-a-project)。
+[派生新项目](https://shijianjs.github.io/ktjs-wrapper-template/zh-Hans/development/deriving-a-project)。
 
 ## 模块
 
 | 模块 | npm 包 | wrapper 版本 |
 | --- | --- | --- |
-| [ktjs-wrapper-template-core](ktjs-wrapper-template-core/README.zh-CN.md) | `@vaadin/button` | `25.3.5-kt.1` |
+| [ktjs-wrapper-template-core](ktjs-wrapper-template-core/README.zh-CN.md) | `@vaadin/button` | `25.4.0-kt.1` |
 
 仓库按 npm 包（或一组共享上游版本与发版节奏的包）划分 `ktjs-wrapper-template-*` Gradle 模块。终端应用
 打包时本来就会摇树，把相关包合并到一个模块，比每个包各建一个模块更省发布额度和版本噪音。

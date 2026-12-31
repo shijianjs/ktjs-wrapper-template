@@ -178,7 +178,7 @@ subprojects {
             licenses {
                 license {
                     name.set("MIT License")
-                    url.set("https://github.com/shijianjs/ktjs-wrapper-template/blob/master/LICENSE")
+                    url.set("https://github.com/shijianjs/ktjs-wrapper-template/blob/main/LICENSE")
                 }
             }
 
