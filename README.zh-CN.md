@@ -21,7 +21,7 @@
 
 | 模块 | npm 包 | wrapper 版本 |
 | --- | --- | --- |
-| [ktjs-wrapper-template-core](ktjs-wrapper-template-core/README.zh-CN.md) | `@vaadin/button` | `25.4.0-kt.1` |
+| [ktjs-wrapper-template-core](ktjs-wrapper-template-core/README.zh-CN.md) | `@vaadin/button` | `25.4.1-kt.1` |
 
 仓库按 npm 包（或一组共享上游版本与发版节奏的包）划分 `ktjs-wrapper-template-*` Gradle 模块。终端应用
 打包时本来就会摇树，把相关包合并到一个模块，比每个包各建一个模块更省发布额度和版本噪音。

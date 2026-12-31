@@ -21,7 +21,7 @@ the documentation: [Deriving a project](https://shijianjs.github.io/ktjs-wrapper
 
 | Module | npm package | Wrapper version |
 | --- | --- | --- |
-| [ktjs-wrapper-template-core](ktjs-wrapper-template-core/README.md) | `@vaadin/button` | `25.4.0-kt.1` |
+| [ktjs-wrapper-template-core](ktjs-wrapper-template-core/README.md) | `@vaadin/button` | `25.4.1-kt.1` |
 
 The repository keeps one Gradle module per npm package, or per group of packages that share an
 upstream version and release cadence. Tree shaking removes unused declarations from the final

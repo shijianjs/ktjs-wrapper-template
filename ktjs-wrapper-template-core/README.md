@@ -8,7 +8,7 @@ Kotlin package. Copy it when a derived project adds a second package.
 
 ```kotlin
 dependencies {
-    implementation("io.github.shijianjs:ktjs-wrapper-template-core:25.4.0-kt.1")
+    implementation("io.github.shijianjs:ktjs-wrapper-template-core:25.4.1-kt.1")
 }
 ```
 
