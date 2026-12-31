@@ -55,8 +55,11 @@ wrapper 的目标是让上游 npm 包暴露的公开 API 在 Kotlin/JS 侧都能
 
 - 完整度：组件、mixin、静态成员、模块级函数与变量、事件、属性名常量、主题入口（CSS 文件路径、
   `registerStyles` / `unsafeCSS` 等）和图标集注册函数都要在 Kotlin 侧可用。
-- 每个 npm 包对应一个同名 Kotlin 包，文件放在 `src/jsMain/kotlin/<包路径>/`。这是包划分，不产生新的
-  Gradle 模块。包很大时继续按上游目录拆分文件，不要把所有声明堆进一个文件。
+- 每个 npm 包对应一个根 Kotlin 包，文件放在 `src/jsMain/kotlin/<包路径>/`。这是包划分，不产生新的
+  Gradle 模块。**不要把所有声明平铺成一个大目录**：包内的上游目录树逐级镜像为子 Kotlin 包（例如
+  `es/components/legend/continue-legend/` → `components.legend.continueLegend`，带连字符的目录转小驼峰，
+  已是驼峰的保留原拼写），每个上游模块对应一个 Kotlin 文件；文件多时按上游目录拆成子包，不要只在同一个
+  包里拆文件，也不要自造与上游无关的目录层级。
 - mixin 用 `external interface` 建模，继承关系照抄上游；元素类声明为
   `abstract external class XxxElement : web.html.HTMLElement, MixinA, MixinB`，类体只重复自己声明的
   成员。上游官方框架绑定（如 Java/Flow 组件）如何组合这些能力，可以作为建模参考。
@@ -733,6 +736,11 @@ klibs.io 从 Maven Central 与 GitHub 自动抓取，无需提交元数据文件
   首页底部就有一条横贯整页的横向滚动条。用 `clip` 不用 `hidden`（`hidden` 会把 `<html>` 变成滚动容器，
   sticky 导航与桌面 TOC 一起失效）。这个毛病在派生站点上反复出现，复制站点时连着这行一起拷。
 - 中英双语：每个页面 en 与 zh-Hans 各一份，文案改动两边一起改；文档为主，导航能跳到 demo 与 API 文档。
+- **文档分为用户指南和开发指南**：给使用封装的人看的「用户指南」和给维护者看的「开发指南」分开，导航栏
+  各占一个入口（各自的 sidebar/大目录），不要把构建、测试、发布、生成器这类维护内容混进用户文档；有多个
+  子项目时，每个子项目导航下的开发指南也要单独成一个大目录。**所有父目录都用 `generated-index`**：目录
+  首页由 Docusaurus 生成索引，不要在目录里手写一篇充当首页的文档——`_category_.json` 写
+  `"link": {"type": "generated-index"}`（TS 版 sidebars 则用 `category` + `link: { type: "generated-index" }`）。
 - **能画就画**：结构、依赖方向、数据流、状态机、调用时序、页面组合，只要能说清就用 ```` ```mermaid ````
   画出来（主题已装好，`markdown.mermaid` 也开着），别只堆段落与表格。图与正文同语言（英文页英文节点、
   中文页中文节点），图里不放参数值这类实现细节。表格留给「并列取值 / 选项对照」。改完在浏览器里看一遍
